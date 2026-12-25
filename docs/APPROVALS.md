@@ -42,3 +42,13 @@ struct literal or a pattern without `..` no longer compiles.
 | Date (UTC)       | Party              | Nod                                                                                   |
 |------------------|--------------------|---------------------------------------------------------------------------------------|
 | 2026-09-28       | Reference producer | Author of the change.                                                                 |
+
+## 0.3.0: a nudge names its sender
+
+`Nudge` gains one optional property, `from`. It is compatible on the wire: a document
+without it means what it meant before. It is a new field, so, as with 0.2.0, this is a
+breaking Cargo release.
+
+| Date (UTC)       | Party              | Nod                                                                                   |
+|------------------|--------------------|---------------------------------------------------------------------------------------|
+| 2026-12-24       | Reference producer | Author of the change.                                                                 |

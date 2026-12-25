@@ -836,6 +836,10 @@ impl ::std::convert::From<BusCommand> for Body {
 #[doc = "            \"text\""]
 #[doc = "          ],"]
 #[doc = "          \"properties\": {"]
+#[doc = "            \"from\": {"]
+#[doc = "              \"description\": \"Who sent it: an agent id, or another system's name for the sender. The same meaning as `from` on mail. A claim, not proof: clients share one credential, so a producer cannot verify it and must not present it as verified. Absent means the sender gave no name. A nudge is never from the operator, whatever this says; the operator's typing travels on other commands.\","]
+#[doc = "              \"$ref\": \"#/$defs/AgentRef\""]
+#[doc = "            },"]
 #[doc = "            \"target\": {"]
 #[doc = "              \"$ref\": \"#/$defs/Target\""]
 #[doc = "            },"]
@@ -1093,6 +1097,9 @@ pub enum BusCommand {
         resolution: GateResolution,
     },
     Nudge {
+        #[doc = "Who sent it: an agent id, or another system's name for the sender. The same meaning as `from` on mail. A claim, not proof: clients share one credential, so a producer cannot verify it and must not present it as verified. Absent means the sender gave no name. A nudge is never from the operator, whatever this says; the operator's typing travels on other commands."]
+        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        from: ::std::option::Option<AgentRef>,
         target: Target,
         text: ::std::string::String,
     },
