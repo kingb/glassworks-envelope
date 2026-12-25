@@ -866,6 +866,11 @@ class ScreenSnapshot(BaseModel):
 class Data23(BaseModel):
     target: Target
     text: str
+    from_: AgentRef | None = Field(
+        None,
+        alias='from',
+        description="Who sent it: an agent id, or another system's name for the sender. The same meaning as `from` on mail. A claim, not proof: clients share one credential, so a producer cannot verify it and must not present it as verified. Absent means the sender gave no name. A nudge is never from the operator, whatever this says; the operator's typing travels on other commands.",
+    )
 
 
 class BusCommand9(BaseModel):
