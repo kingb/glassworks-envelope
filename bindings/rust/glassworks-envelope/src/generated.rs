@@ -1602,6 +1602,37 @@ impl ::std::fmt::Display for EventId {
 #[doc = "      ],"]
 #[doc = "      \"properties\": {"]
 #[doc = "        \"data\": {"]
+#[doc = "          \"description\": \"What is waiting for the agent changed, or whether it can hear of it. A notice is a nudge or a mail the agent has not been shown yet. Counts only: a notice's sender and text never ride the bus.\","]
+#[doc = "          \"type\": \"object\","]
+#[doc = "          \"required\": ["]
+#[doc = "            \"waiting\""]
+#[doc = "          ],"]
+#[doc = "          \"properties\": {"]
+#[doc = "            \"listener\": {"]
+#[doc = "              \"description\": \"Whether the agent's listener, which shows it its notices, is connected; without one they wait. Absent from a producer that does not use listeners, which is not the same as false.\","]
+#[doc = "              \"type\": \"boolean\""]
+#[doc = "            },"]
+#[doc = "            \"waiting\": {"]
+#[doc = "              \"description\": \"How many notices are waiting.\","]
+#[doc = "              \"type\": \"integer\","]
+#[doc = "              \"maximum\": 4294967295.0,"]
+#[doc = "              \"minimum\": 0.0"]
+#[doc = "            }"]
+#[doc = "          }"]
+#[doc = "        },"]
+#[doc = "        \"kind\": {"]
+#[doc = "          \"const\": \"AgentNotices\""]
+#[doc = "        }"]
+#[doc = "      }"]
+#[doc = "    },"]
+#[doc = "    {"]
+#[doc = "      \"type\": \"object\","]
+#[doc = "      \"required\": ["]
+#[doc = "        \"data\","]
+#[doc = "        \"kind\""]
+#[doc = "      ],"]
+#[doc = "      \"properties\": {"]
+#[doc = "        \"data\": {"]
 #[doc = "          \"$ref\": \"#/$defs/Gate\""]
 #[doc = "        },"]
 #[doc = "        \"kind\": {"]
@@ -2043,6 +2074,13 @@ pub enum EventKind {
     AgentActivity {
         #[doc = "The current tool, or null between tools."]
         tool: ::std::option::Option<::std::string::String>,
+    },
+    AgentNotices {
+        #[doc = "Whether the agent's listener, which shows it its notices, is connected; without one they wait. Absent from a producer that does not use listeners, which is not the same as false."]
+        #[serde(default, skip_serializing_if = "::std::option::Option::is_none")]
+        listener: ::std::option::Option<bool>,
+        #[doc = "How many notices are waiting."]
+        waiting: u32,
     },
     GateRequested(Gate),
     GateAnswered {

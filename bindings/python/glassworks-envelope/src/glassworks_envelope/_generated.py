@@ -43,30 +43,48 @@ class EventKind5(BaseModel):
     )
 
 
-class Data8(BaseModel):
-    name: str = Field(..., description="The workflow's template name.")
+class Data3(BaseModel):
+    waiting: conint(ge=0, le=4294967295, strict=True) = Field(
+        ..., description='How many notices are waiting.'
+    )
+    listener: StrictBool | None = Field(
+        None,
+        description="Whether the agent's listener, which shows it its notices, is connected; without one they wait. Absent from a producer that does not use listeners, which is not the same as false.",
+    )
 
 
-class EventKind12(BaseModel):
-    kind: Literal['WorkflowStarted']
-    data: Data8 = Field(..., description='A workflow run started.')
+class EventKind6(BaseModel):
+    kind: Literal['AgentNotices']
+    data: Data3 = Field(
+        ...,
+        description="What is waiting for the agent changed, or whether it can hear of it. A notice is a nudge or a mail the agent has not been shown yet. Counts only: a notice's sender and text never ride the bus.",
+    )
 
 
 class Data9(BaseModel):
+    name: str = Field(..., description="The workflow's template name.")
+
+
+class EventKind13(BaseModel):
+    kind: Literal['WorkflowStarted']
+    data: Data9 = Field(..., description='A workflow run started.')
+
+
+class Data10(BaseModel):
     phase: str
     attempt: conint(ge=0, le=4294967295, strict=True) = Field(
         ..., description='1-based attempt counter for this phase.'
     )
 
 
-class EventKind13(BaseModel):
+class EventKind14(BaseModel):
     kind: Literal['PhaseEntered']
-    data: Data9 = Field(
+    data: Data10 = Field(
         ..., description='The workflow entered a phase, possibly as a retry of it.'
     )
 
 
-class Data10(BaseModel):
+class Data11(BaseModel):
     verdict: str = Field(
         ...,
         description="The evaluator's verdict. An open vocabulary owned by the orchestration plane.",
@@ -79,15 +97,15 @@ class Data10(BaseModel):
     )
 
 
-class EventKind14(BaseModel):
+class EventKind15(BaseModel):
     kind: Literal['EvaluationVerdict']
-    data: Data10 = Field(
+    data: Data11 = Field(
         ...,
         description='A phase evaluation rendered its verdict — never the raw output it judged.',
     )
 
 
-class Data11(BaseModel):
+class Data12(BaseModel):
     deviation_kind: str = Field(
         ...,
         description='The deviation category. An open vocabulary owned by the orchestration plane.',
@@ -95,28 +113,28 @@ class Data11(BaseModel):
     note: str = Field(..., description='A short, content-free note.')
 
 
-class EventKind15(BaseModel):
+class EventKind16(BaseModel):
     kind: Literal['DeviationLogged']
-    data: Data11 = Field(
+    data: Data12 = Field(
         ..., description='The run deviated from its plan in a logged, non-fatal way.'
     )
 
 
-class Data12(BaseModel):
+class Data13(BaseModel):
     legs: conint(ge=0, le=4294967295, strict=True) = Field(
         ..., description='How many legs launched.'
     )
 
 
-class EventKind16(BaseModel):
+class EventKind17(BaseModel):
     kind: Literal['FanOutStarted']
-    data: Data12 = Field(
+    data: Data13 = Field(
         ...,
         description="A parallel region fanned out. Leg events parent to this event's span, which is the concurrent-fan-out ambiguity the span tree exists to resolve.",
     )
 
 
-class Data13(BaseModel):
+class Data14(BaseModel):
     leg: conint(ge=0, le=4294967295, strict=True) = Field(
         ..., description="The leg's 0-based index within its region."
     )
@@ -127,22 +145,22 @@ class Data13(BaseModel):
     )
 
 
-class EventKind17(BaseModel):
-    kind: Literal['LegCompleted']
-    data: Data13 = Field(..., description='One leg of a parallel region finished.')
-
-
 class EventKind18(BaseModel):
-    kind: Literal['WorkflowCompleted']
-
-
-class Data14(BaseModel):
-    reason: str = Field(..., description='A short, content-free failure reason.')
+    kind: Literal['LegCompleted']
+    data: Data14 = Field(..., description='One leg of a parallel region finished.')
 
 
 class EventKind19(BaseModel):
+    kind: Literal['WorkflowCompleted']
+
+
+class Data15(BaseModel):
+    reason: str = Field(..., description='A short, content-free failure reason.')
+
+
+class EventKind20(BaseModel):
     kind: Literal['WorkflowFailed']
-    data: Data14 = Field(..., description='The workflow run failed terminally.')
+    data: Data15 = Field(..., description='The workflow run failed terminally.')
 
 
 class AgentStatus1(BaseModel):
@@ -181,13 +199,13 @@ class SpawnOrigin1(BaseModel):
     origin: Literal['Operator']
 
 
-class Data15(BaseModel):
+class Data16(BaseModel):
     source: str = Field(..., description='A string identifying the external trigger.')
 
 
 class SpawnOrigin3(BaseModel):
     origin: Literal['ExternalTrigger']
-    data: Data15
+    data: Data16
 
 
 class AgentView2(BaseModel):
@@ -436,17 +454,17 @@ class SubjectRef(
     )
 
 
-class Data3(BaseModel):
+class Data4(BaseModel):
     gate_id: GateId
     resolution: GateResolution
 
 
-class EventKind7(BaseModel):
+class EventKind8(BaseModel):
     kind: Literal['GateAnswered']
-    data: Data3 = Field(..., description='An operator resolved an open gate.')
+    data: Data4 = Field(..., description='An operator resolved an open gate.')
 
 
-class Data5(BaseModel):
+class Data6(BaseModel):
     items: list[MemoryItemRef] = Field(
         ...,
         description="The injected item ids — opaque refs into the owning plane's store.",
@@ -461,15 +479,15 @@ class Data5(BaseModel):
     )
 
 
-class EventKind9(BaseModel):
+class EventKind10(BaseModel):
     kind: Literal['MemoryInjected']
-    data: Data5 = Field(
+    data: Data6 = Field(
         ...,
         description="The memory plane injected items into an agent's context. Content-free by construction: ids, scores, and a short reason — never the fact text or the query that retrieved it. The carrying event's subject names the agent the injection went to.",
     )
 
 
-class Data6(BaseModel):
+class Data7(BaseModel):
     gate_id: GateId
     content_hash: str = Field(
         ...,
@@ -489,23 +507,23 @@ class Data6(BaseModel):
     )
 
 
-class EventKind10(BaseModel):
+class EventKind11(BaseModel):
     kind: Literal['CurationProposed']
-    data: Data6 = Field(
+    data: Data7 = Field(
         ...,
         description="The memory plane's curator proposed a promotion and opened a curation gate. Content-free: hex refs and vocabulary strings, never fact text. The carrying event's subject is the gate.",
     )
 
 
-class Data7(BaseModel):
+class Data8(BaseModel):
     gate_id: GateId
     reason: str = Field(..., description='Free-text, content-free reason.')
     ts: str = Field(..., description='Producer-side timestamp, as provenance.')
 
 
-class EventKind11(BaseModel):
+class EventKind12(BaseModel):
     kind: Literal['GateVoided']
-    data: Data7 = Field(
+    data: Data8 = Field(
         ...,
         description="The owning plane voided a curation gate — for instance because the content drifted before it could be applied. A doorbell, not an authority: a consumer verifies against the owning plane's store before acting on it. Void is terminal and absorbing, so answered-then-voided is a legitimate sequence rather than a conflict.",
     )
@@ -597,7 +615,7 @@ class Gate(BaseModel):
     )
 
 
-class Data16(BaseModel):
+class Data17(BaseModel):
     kinds: KindFilter
     agents: list[AgentRef] | None = Field(
         ...,
@@ -608,13 +626,13 @@ class Data16(BaseModel):
 
 class BusCommand1(BaseModel):
     kind: Literal['Subscribe']
-    data: Data16 = Field(
+    data: Data17 = Field(
         ...,
         description='Subscribe to events, with an optional agent filter and a capability grant.',
     )
 
 
-class Data17(BaseModel):
+class Data18(BaseModel):
     factory: FactoryRef
     cwd: str = Field(..., description='Working directory for the spawned process.')
     cmd: list[str] = Field(..., description='The argv to execute.')
@@ -639,10 +657,10 @@ class Data17(BaseModel):
 
 class BusCommand3(BaseModel):
     kind: Literal['SpawnAgent']
-    data: Data17 = Field(..., description='Spawn a new agent process.')
+    data: Data18 = Field(..., description='Spawn a new agent process.')
 
 
-class Data18(BaseModel):
+class Data19(BaseModel):
     agent: AgentRef
     bytes: list[conint(ge=0, le=255, strict=True)] = Field(
         ..., description='The raw bytes to write, as octets.'
@@ -651,13 +669,13 @@ class Data18(BaseModel):
 
 class BusCommand4(BaseModel):
     kind: Literal['SendInput']
-    data: Data18 = Field(
+    data: Data19 = Field(
         ...,
         description="Write raw bytes to an agent's terminal — the keystream path, for interactive typing and menu navigation.",
     )
 
 
-class Data19(BaseModel):
+class Data20(BaseModel):
     agent: AgentRef
     text: str = Field(
         ..., description='The line to type and submit, with no trailing newline.'
@@ -666,22 +684,22 @@ class Data19(BaseModel):
 
 class BusCommand5(BaseModel):
     kind: Literal['SubmitLine']
-    data: Data19 = Field(
+    data: Data20 = Field(
         ...,
         description="Type one line at the agent's prompt and submit it.\n\nThis is not expressible as `SendInput` with a trailing newline, which is why it is its own command rather than a convenience: a terminator inside a single text burst is absorbed into the prompt's draft instead of submitting it, so submitting requires the host to split the write. Raw keystreams stay on `SendInput`.",
     )
 
 
-class Data20(BaseModel):
+class Data21(BaseModel):
     agent: AgentRef
 
 
 class BusCommand6(BaseModel):
     kind: Literal['Focus']
-    data: Data20 = Field(..., description="Switch the client's focused agent.")
+    data: Data21 = Field(..., description="Switch the client's focused agent.")
 
 
-class Data21(BaseModel):
+class Data22(BaseModel):
     agent: AgentRef
     cols: conint(ge=0, le=65535, strict=True)
     rows: conint(ge=0, le=65535, strict=True)
@@ -689,63 +707,63 @@ class Data21(BaseModel):
 
 class BusCommand7(BaseModel):
     kind: Literal['Resize']
-    data: Data21 = Field(
+    data: Data22 = Field(
         ...,
         description="Declare this connection's viewport for an agent. A declaration, not a command: the agent's terminal takes the smallest viewport declared across live connections, per dimension, or the producer's default when none is. A declaration lives while the agent is in the declaring connection's view subscription; it lapses on hang-up, on a `Subscribe` that drops the agent, or on one without `caps.view`. Wire shape unchanged since 0.1.0; only its arbitration changed.",
     )
 
 
-class Data22(BaseModel):
+class Data23(BaseModel):
     gate_id: GateId
     resolution: GateResolution
 
 
 class BusCommand8(BaseModel):
     kind: Literal['GateAnswer']
-    data: Data22 = Field(
+    data: Data23 = Field(
         ...,
         description='Resolve an open gate. The one command that answers a permission prompt, a question, a memory promotion or a workflow gate — by id, in any of the three resolution modes.',
     )
 
 
-class Data24(BaseModel):
+class Data25(BaseModel):
     agent: AgentRef
 
 
 class BusCommand11(BaseModel):
     kind: Literal['RequestFull']
-    data: Data24 = Field(
+    data: Data25 = Field(
         ...,
         description="Reship the agent's current screen to THIS connection as one full `Grid` frame, answered on the asking connection's stream in order with the deltas that follow.",
     )
 
 
-class Data25(BaseModel):
+class Data26(BaseModel):
     agent: AgentRef
     focused: StrictBool
 
 
 class BusCommand12(BaseModel):
     kind: Literal['ViewerFocus']
-    data: Data25 = Field(
+    data: Data26 = Field(
         ...,
         description="Declare whether this connection's viewer has the agent focused. Aggregated like `Resize`: the agent counts as focused while any live viewer says so, and the producer reports a change to the application only if it enabled focus reporting.",
     )
 
 
-class Data26(BaseModel):
+class Data27(BaseModel):
     agent: AgentRef
 
 
 class BusCommand13(BaseModel):
     kind: Literal['Quit']
-    data: Data26 = Field(
+    data: Data27 = Field(
         ...,
         description="Terminate the agent: the producer forgets its recovery record, then kills it, so it is never resumed. The only way to end an agent; closing or dropping a connection only detaches. Guarding against an accidental quit is the client's job.",
     )
 
 
-class Data27(BaseModel):
+class Data28(BaseModel):
     agent: AgentRef
     amount: dict[str, Any] | str = Field(
         ...,
@@ -755,26 +773,26 @@ class Data27(BaseModel):
 
 class BusCommand14(BaseModel):
     kind: Literal['Scroll']
-    data: Data27 = Field(
+    data: Data28 = Field(
         ...,
         description="Scroll the agent's shared display through its history; every viewer sees it. A no-op while the application is on the alternate screen. Accepted only from a connection viewing the agent.",
     )
 
 
-class Data28(BaseModel):
+class Data29(BaseModel):
     agent: AgentRef
     dir: conint(ge=-128, le=127, strict=True)
 
 
 class BusCommand15(BaseModel):
     kind: Literal['JumpMark']
-    data: Data28 = Field(
+    data: Data29 = Field(
         ...,
         description="Put the agent's previous (negative) or next (positive) shell-integration mark at the top of its shared display. Accepted only from a connection viewing the agent.",
     )
 
 
-class Data29(BaseModel):
+class Data30(BaseModel):
     agent: AgentRef
     pattern: str
     forward: StrictBool
@@ -782,7 +800,7 @@ class Data29(BaseModel):
 
 class BusCommand16(BaseModel):
     kind: Literal['Search']
-    data: Data29 = Field(
+    data: Data30 = Field(
         ...,
         description="Search the agent's history and screen for a regex and bring the match into view. The answer is a `SearchResult` event to every viewer; a client applies only a result it is awaiting. Accepted only from a connection viewing the agent.",
     )
@@ -837,21 +855,21 @@ class EventKind2(BaseModel):
     data: AgentStatus
 
 
-class EventKind6(BaseModel):
+class EventKind7(BaseModel):
     kind: Literal['GateRequested']
     data: Gate
 
 
-class Data4(BaseModel):
+class Data5(BaseModel):
     to: Target
     from_: AgentRef = Field(..., alias='from')
     mail_id: MailId
     subject: str
 
 
-class EventKind8(BaseModel):
+class EventKind9(BaseModel):
     kind: Literal['MailArrived']
-    data: Data4 = Field(
+    data: Data5 = Field(
         ...,
         description='A mail message arrived — a hint to re-query the durable store, never the message itself. Durable things live in their own store; bus notifications about them are doorbells.',
     )
@@ -863,7 +881,7 @@ class ScreenSnapshot(BaseModel):
     cells: list[Cell]
 
 
-class Data23(BaseModel):
+class Data24(BaseModel):
     target: Target
     text: str
     from_: AgentRef | None = Field(
@@ -875,7 +893,7 @@ class Data23(BaseModel):
 
 class BusCommand9(BaseModel):
     kind: Literal['Nudge']
-    data: Data23 = Field(
+    data: Data24 = Field(
         ...,
         description='Send a lightweight nudge. Deliberately not durable — a nudge that must survive the recipient going away is mail.',
     )
@@ -972,6 +990,7 @@ class EventKind(
         | EventKind17
         | EventKind18
         | EventKind19
+        | EventKind20
     ]
 ):
     root: (
@@ -994,6 +1013,7 @@ class EventKind(
         | EventKind17
         | EventKind18
         | EventKind19
+        | EventKind20
     ) = Field(
         ...,
         description='The event payload. Deliberately a small, coarse set of per-plane verbs: fine-grained variety rides in plane-owned open-vocabulary string fields rather than in new kinds, which is what keeps this enumeration from sprawling.\n\nAdding a kind is an additive, minor change; a consumer that meets an unknown kind is meeting a newer peer, and should say so rather than guess. Note that a plane owning a vocabulary field means the bus transports its values without interpreting them — `verdict`, `outcome`, `deviation_kind`, `proposed_scope` and `source_trust` are all strings for that reason, not because their values are arbitrary.',

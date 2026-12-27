@@ -1,0 +1,22 @@
+{
+  "seq": 12,
+  "at": 1757635200000,
+  "body": {
+    "direction": "Event",
+    "payload": {
+      "id": "evt-0003",
+      "subject": {
+        "kind": "Agent",
+        "id": "agent-7f3a"
+      },
+      "attention": "Normal",
+      "kind": {
+        "kind": "AgentNotices",
+        "data": {
+          "waiting": -1,
+          "listener": true
+        }
+      }
+    }
+  }
+}

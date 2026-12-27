@@ -43,11 +43,18 @@ struct literal or a pattern without `..` no longer compiles.
 |------------------|--------------------|---------------------------------------------------------------------------------------|
 | 2026-09-28       | Reference producer | Author of the change.                                                                 |
 
-## 0.3.0: a nudge names its sender
+## 0.3.0: a nudge names its sender, and an agent's waiting notices
 
 `Nudge` gains one optional property, `from`. It is compatible on the wire: a document
 without it means what it meant before. It is a new field, so, as with 0.2.0, this is a
 breaking Cargo release.
+
+A new event kind, `AgentNotices`: how many notices (nudges and mail) an agent has not been
+shown yet, and, optionally, whether its listener is connected. Counts only. A new kind is
+compatible (every wire enum is `#[non_exhaustive]`, and a client skips a kind it does not
+know), so it rides in 0.3.0 rather than needing a release of its own. The producer also
+reports the same counts on its snapshot's rail entries; the snapshot is not modelled here,
+so that field has no place in this schema.
 
 | Date (UTC)       | Party              | Nod                                                                                   |
 |------------------|--------------------|---------------------------------------------------------------------------------------|
