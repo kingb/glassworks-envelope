@@ -214,6 +214,30 @@
           "type": "object",
           "required": ["kind", "data"],
           "properties": {
+            "kind": { "const": "AgentNotices" },
+            "data": {
+              "description": "What is waiting for the agent changed, or whether it can hear of it. A notice is a nudge or a mail the agent has not been shown yet. Counts only: a notice's sender and text never ride the bus.",
+              "type": "object",
+              "required": ["waiting"],
+              "properties": {
+                "waiting": {
+                  "description": "How many notices are waiting.",
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4294967295
+                },
+                "listener": {
+                  "description": "Whether the agent's listener, which shows it its notices, is connected; without one they wait. Absent from a producer that does not use listeners, which is not the same as false.",
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "data"],
+          "properties": {
             "kind": { "const": "GateRequested" },
             "data": { "$ref": "#/$defs/Gate" }
           }

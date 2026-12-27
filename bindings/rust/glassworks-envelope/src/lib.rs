@@ -121,6 +121,7 @@ fn event_kind_name(kind: &EventKind) -> &'static str {
         EventKind::AgentView(_) => "AgentView",
         EventKind::AgentExited { .. } => "AgentExited",
         EventKind::AgentActivity { .. } => "AgentActivity",
+        EventKind::AgentNotices { .. } => "AgentNotices",
         EventKind::GateRequested(_) => "GateRequested",
         EventKind::GateAnswered { .. } => "GateAnswered",
         EventKind::MailArrived { .. } => "MailArrived",
